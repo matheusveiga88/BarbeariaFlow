@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11110f">
+    <title>Painel | Barber Flow</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <script th:src="@{/js/dashboard.js}" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <a class="logo" th:href="@{/dashboard}">
+            <span class="logo-icon" aria-hidden="true">B</span>
+            <span>BARBER <i>FLOW</i></span>
+        </a>
+        <div class="user-info">
+            <span class="user-greeting">Olá, <strong th:text="${nomeUsuario} ?: 'Barbeiro'">Barbeiro</strong></span>
+            <span class="user-avatar" aria-hidden="true"
+                  th:text="${nomeUsuario != null and !#strings.isEmpty(nomeUsuario) ? #strings.substring(nomeUsuario, 0, 1) : 'B'}">B</span>
+            <a th:href="@{/login}" class="btn-sair">Sair <span aria-hidden="true">↗</span></a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="welcome-row">
+            <div>
+                <span class="eyebrow"><span></span> PAINEL DA BARBEARIA</span>
+                <h1>Bom trabalho, <span th:text="${nomeUsuario} ?: 'Barbeiro'">Barbeiro</span>.</h1>
+                <p>Veja o que está acontecendo na sua barbearia.</p>
+            </div>
+            <div class="today-card">
+                <span class="today-icon" aria-hidden="true">✦</span>
+                <div>
+                    <span class="today-label">HOJE</span>
+                    <time id="today-date">Seu dia começa aqui</time>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-section acoes-rapidas">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">ORGANIZE SUA ROTINA</span>
+                    <h2>Acesso rápido</h2>
+                </div>
+                <span class="section-note">Tudo o que você precisa, em um só lugar</span>
+            </div>
+            <div class="grid-botoes">
+                <a th:href="@{/agendamentos/novo}" class="btn-acao destaque">
+                    <span class="action-icon" aria-hidden="true">＋</span>
+                    <span class="action-copy"><strong>Marcar cliente</strong><small>Agende um novo horário</small></span>
+                    <span class="action-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a th:href="@{/agendamentos}" class="btn-acao">
+                    <span class="action-icon" aria-hidden="true">◷</span>
+                    <span class="action-copy"><strong>Agendamentos</strong><small>Confira sua agenda</small></span>
+                    <span class="action-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a th:href="@{/clientes}" class="btn-acao">
+                    <span class="action-icon" aria-hidden="true">♙</span>
+                    <span class="action-copy"><strong>Clientes</strong><small>Veja sua clientela</small></span>
+                    <span class="action-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a th:href="@{/estoque}" class="btn-acao">
+                    <span class="action-icon" aria-hidden="true">▤</span>
+                    <span class="action-copy"><strong>Estoque</strong><small>Cuide dos seus produtos</small></span>
+                    <span class="action-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="dashboard-section dashboard-semana">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">UM OLHO NO NEGÓCIO</span>
+                    <h2>Movimento da semana</h2>
+                </div>
+                <span class="period-pill"><span></span> ESTA SEMANA</span>
+            </div>
+
+            <div class="grid-cards">
+                <article class="card">
+                    <div class="card-topline">
+                        <span class="card-titulo">Cortes na semana</span>
+                        <span class="metric-icon" aria-hidden="true">✂</span>
+                    </div>
+                    <strong class="card-valor" th:text="${totalCortes} ?: '38'">38</strong>
+                    <span class="card-detalhe"><span class="trend-up">↗ 12%</span> em relação à semana passada</span>
+                </article>
+                <article class="card">
+                    <div class="card-topline">
+                        <span class="card-titulo">Faturamento estimado</span>
+                        <span class="metric-icon" aria-hidden="true">R$</span>
+                    </div>
+                    <strong class="card-valor" th:text="${faturamento} ?: 'R$ 1.750,00'">R$ 1.750,00</strong>
+                    <span class="card-detalhe">Ticket médio: R$ 46,00</span>
+                </article>
+                <article class="card">
+                    <div class="card-topline">
+                        <span class="card-titulo">Agendamentos hoje</span>
+                        <span class="metric-icon" aria-hidden="true">◷</span>
+                    </div>
+                    <strong class="card-valor" th:text="${agendamentosHoje} ?: '7'">7</strong>
+                    <span class="card-detalhe">Próximo atendimento às 14:30</span>
+                </article>
+            </div>
+
+            <div class="grafico-container">
+                <div class="chart-heading">
+                    <div>
+                        <h3>Atendimentos por dia</h3>
+                        <p>Um resumo da semana na cadeira</p>
+                    </div>
+                    <span class="chart-legend"><span></span> Atendimentos</span>
+                </div>
+                <div class="grafico-barras" role="img" aria-label="Atendimentos por dia: segunda 4, terça 6, quarta 5, quinta 8, sexta 10 e sábado 9">
+                    <div class="barra-item">
+                        <div class="barra" style="--bar-height: 40%;"><span>4</span></div>
+                        <span class="dia">Seg</span>
+                    </div>
+                    <div class="barra-item">
+                        <div class="barra" style="--bar-height: 60%;"><span>6</span></div>
+                        <span class="dia">Ter</span>
+                    </div>
+                    <div class="barra-item">
+                        <div class="barra" style="--bar-height: 50%;"><span>5</span></div>
+                        <span class="dia">Qua</span>
+                    </div>
+                    <div class="barra-item">
+                        <div class="barra" style="--bar-height: 80%;"><span>8</span></div>
+                        <span class="dia">Qui</span>
+                    </div>
+                    <div class="barra-item">
+                        <div class="barra" style="--bar-height: 100%;"><span>10</span></div>
+                        <span class="dia">Sex</span>
+                    </div>
+                    <div class="barra-item">
+                        <div class="barra" style="--bar-height: 90%;"><span>9</span></div>
+                        <span class="dia">Sáb</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-section proximos-clientes">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">AGENDA DE HOJE</span>
+                    <h2>Próximos horários</h2>
+                </div>
+                <a th:href="@{/agendamentos}" class="table-link">Ver agenda completa <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Horário</th>
+                            <th>Cliente</th>
+                            <th>Serviço</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell">14:30</td>
+                            <td>Carlos Silva</td>
+                            <td>Corte + Barba</td>
+                            <td><span class="badge confirmado"><span></span> Confirmado</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">15:15</td>
+                            <td>Rafael Oliveira</td>
+                            <td>Corte Degradê</td>
+                            <td><span class="badge aguardando"><span></span> Aguardando</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">16:00</td>
+                            <td>Lucas Mendes</td>
+                            <td>Barba Terapia</td>
+                            <td><span class="badge aguardando"><span></span> Aguardando</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <footer class="dashboard-footer">BARBER <i>FLOW</i> <span>·</span> CUIDADO EM CADA DETALHE</footer>
+    </main>
+</body>
+</html>

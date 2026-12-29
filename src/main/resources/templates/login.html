@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11110f">
+    <title>Entrar | Barber Flow</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <script th:src="@{/js/auth.js}" defer></script>
+</head>
+<body class="auth-page">
+    <main class="auth-layout">
+        <section class="auth-main" aria-labelledby="form-title">
+            <div class="auth-card">
+                <h2 id="form-title">Acesse sua conta</h2>
+
+                <div th:if="${erro}" class="alerta-erro" role="alert">
+                    <span th:text="${erro}"></span>
+                </div>
+
+                <form th:action="@{/logar}" method="post" class="auth-form">
+                    <div class="input-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="voce@email.com"
+                               autocomplete="username" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="senha">Senha</label>
+                        <div class="password-field">
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha"
+                                   autocomplete="current-password" required>
+                            <button class="password-toggle" type="button" data-toggle-password="senha"
+                                    aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-entrar">
+                        <span>Entrar na minha conta</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <p class="auth-switch">Ainda não tem conta?
+                    <a th:href="@{/cadastro}">Cadastre-se <span aria-hidden="true">↗</span></a>
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
